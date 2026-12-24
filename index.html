@@ -76,9 +76,7 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button id="openAdminBtn" type="button" class="px-3 py-2 rounded-lg border border-maroon/30 text-maroon text-xs sm:text-sm font-medium hover:bg-maroon/5 transition">
-          Demo Admin
-        </button>
+        
         <a id="headerWhatsappBtn" href="#booking" class="px-3.5 py-2 rounded-lg bg-maroon text-goldLight text-xs sm:text-sm font-semibold hover:bg-maroonDeep transition border border-gold/50">
           WhatsApp Book
         </a>
@@ -797,7 +795,7 @@
             <div class="flex items-center justify-between gap-2 pt-2 border-t border-gold/25">
               <span class="font-bold text-maroon text-sm">${escapeHtml(item.price)}</span>
               <div class="flex items-center gap-2">
-                <button type="button" onclick="editMenuItem(${item.id})" class="text-xs text-ink/70 hover:text-maroon underline">Edit</button>
+                
                 <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-maroon/10 text-maroon hover:bg-maroon hover:text-goldLight transition">
                   Enquire
                 </a>
@@ -903,10 +901,7 @@
       adminModal.classList.add('flex');
     }
 
-    window.editMenuItem = function (id) {
-      const found = menuItems.find((i) => i.id === id);
-      if (found) openAdminModal(found);
-    };
+
 
     document.getElementById('openAdminBtn').addEventListener('click', () => openAdminModal(null));
     document.getElementById('closeAdminBtn').addEventListener('click', () => {
