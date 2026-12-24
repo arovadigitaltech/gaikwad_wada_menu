@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>हॉटेल गायकवाड वाडा | Hotel Gaikwad Wada — Mangalwedha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            parchment: '#F7EFE2',
+            parchmentDark: '#EADBC3',
+            maroon: '#5A1624',
+            maroonDeep: '#3B0B15',
+            gold: '#C89B3C',
+            goldLight: '#E8C878',
+            ink: '#241418'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans Devanagari"', 'Inter', 'sans-serif'],
+            display: ['"Playfair Display"', '"Noto Sans Devanagari"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #F7EFE2;
+      color: #241418;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(200, 155, 60, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 20%, rgba(90, 22, 36, 0.08), transparent 40%);
+    }
+    .wada-border {
+      border: 1px solid rgba(200, 155, 60, 0.45);
+      box-shadow: 0 12px 32px -12px rgba(59, 11, 21, 0.16);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-maroon selection:text-goldLight">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-maroonDeep text-parchment text-xs sm:text-sm py-2 px-4 border-b border-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <span>सोलापूर–कोल्हापूर रोड, मंगळवेढा, जि. सोलापूर • रेस्टॉरंट, लॉजिंग, लॉन्स आणि बँक्वेट हॉल</span>
+      <span class="text-goldLight font-medium">प्रो. प्रशांत गायकवाड • संपर्क: 9890385757</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur border-b border-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <a href="#top" class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-maroon text-goldLight flex items-center justify-center font-display font-bold text-lg border border-gold shrink-0">
+          GW
+        </div>
+        <div class="truncate">
+          <div class="font-display font-bold text-maroon text-base sm:text-lg leading-tight truncate">हॉटेल गायकवाड वाडा</div>
+          <div class="text-[11px] text-ink/70 truncate">Hotel Gaikwad Wada • Mangalwedha</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-ink/85">
+        <a href="#menu" class="hover:text-maroon transition">मेनू (Menu)</a>
+        <a href="#facilities" class="hover:text-maroon transition">लॉजिंग व लॉन्स</a>
+        <a href="#booking" class="hover:text-maroon transition">बुकिंग</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openAdminBtn" type="button" class="px-3 py-2 rounded-lg border border-maroon/30 text-maroon text-xs sm:text-sm font-medium hover:bg-maroon/5 transition">
+          Demo Admin
+        </button>
+        <a id="headerWhatsappBtn" href="#booking" class="px-3.5 py-2 rounded-lg bg-maroon text-goldLight text-xs sm:text-sm font-semibold hover:bg-maroonDeep transition border border-gold/50">
+          WhatsApp Book
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="relative overflow-hidden border-b border-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-maroon/10 border border-gold/50 text-maroon text-xs sm:text-sm font-semibold">
+          <span>अस्सल मराठमोळी चव</span>
+          <span>•</span>
+          <span>गावाकडची परंपरा</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-maroonDeep leading-tight">
+          हॉटेल गायकवाड वाडा
+          <span class="block text-xl sm:text-2xl font-semibold text-gold mt-2">भोजन आपुलकिच..! • रेस्टॉरंट, लॉजिंग, लॉन्स &amp; बँक्वेट हॉल</span>
+        </h1>
+        <p class="text-ink/80 text-sm sm:text-base max-w-2xl leading-relaxed">
+          सोलापूर–कोल्हापूर रोड, मंगळवेढा येथे घरगुती मसाले, खमंग रस्सा, खास थाळ्या, तंदूर व बिर्याणीसोबतच आरामदायी लॉजिंग आणि कौटुंबिक सोहळ्यांसाठी लॉन्स व बँक्वेट हॉलची उत्तम सोय.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#menu" class="px-5 py-3 rounded-xl bg-maroon text-goldLight font-semibold text-sm hover:bg-maroonDeep transition shadow">
+            संपूर्ण मेनू पहा (<span id="heroItemCount">248</span>+ पदार्थ)
+          </a>
+          <a href="#booking" class="px-5 py-3 rounded-xl bg-parchmentDark text-maroonDeep border border-gold font-semibold text-sm hover:bg-gold/20 transition">
+            टेबल / इव्हेंट चौकशी
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-maroonDeep text-parchment p-6 sm:p-7 wada-border relative">
+          <div class="flex items-center justify-between border-b border-gold/30 pb-4 mb-4">
+            <div>
+              <p class="text-goldLight text-xs uppercase tracking-wider">Signature Highlights</p>
+              <h2 class="font-display text-xl font-bold text-white mt-0.5">वाड्याची खासियत</h2>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-gold/20 text-goldLight text-xs font-semibold">२२ कॅटेगरीज</span>
+          </div>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-start justify-between gap-3">
+              <span class="text-parchment/90">शेवगा हंडी व मराठावाडा स्पेशल व्हेज</span>
+              <span class="text-goldLight font-semibold shrink-0">Signature</span>
+            </li>
+            <li class="flex items-start justify-between gap-3">
+              <span class="text-parchment/90">गायकवाड वाडा स्पे. मटण / चिकन थाळी</span>
+              <span class="text-goldLight font-semibold shrink-0">Thali</span>
+            </li>
+            <li class="flex items-start justify-between gap-3">
+              <span class="text-parchment/90">पनीर मसाला, तंदूर स्टार्टर व दम बिर्याणी</span>
+              <span class="text-goldLight font-semibold shrink-0">Veg &amp; Non-Veg</span>
+            </li>
+            <li class="flex items-start justify-between gap-3">
+              <span class="text-parchment/90">प्रवाशांसाठी लॉजिंग व मेळाव्यांसाठी लॉन्स</span>
+              <span class="text-goldLight font-semibold shrink-0">Banquet</span>
+            </li>
+          </ul>
+          <div class="mt-6 pt-4 border-t border-gold/30 text-xs text-parchment/75">
+            टीप: ऑर्डर दिल्यानंतर साधारण १५ मिनिटांत गरमागरम जेवण मिळेल. (नमुना वेबसाइट — दर व माहिती डेमोसाठी).
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-12 sm:py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-gold font-bold">Complete Interactive Menu</p>
+          <h2 class="font-display text-2xl sm:text-4xl font-bold text-maroonDeep mt-1">मेनू कार्ड (२२ कॅटेगरीज)</h2>
+        </div>
+        <div class="text-sm text-ink/75 font-medium">
+          दाखवले जाणारे पदार्थ: <span id="visibleCount" class="font-bold text-maroon">0</span> / <span id="totalCount">0</span>
+        </div>
+      </div>
+
+      <!-- Search & Veg/Non-Veg Filter Bar -->
+      <div class="rounded-2xl bg-white/80 p-4 wada-border mb-5 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+        <div class="md:col-span-6 relative">
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="मराठी किंवा इंग्लिशमध्ये पदार्थ शोधा (उदा. पनीर, शेवगा, थाळी, Biryani)..."
+            class="w-full rounded-xl border border-gold/50 bg-parchment/60 px-4 py-2.5 text-sm text-ink placeholder:text-ink/50 focus:outline-none focus:ring-2 focus:ring-maroon"
+          />
+        </div>
+        <div class="md:col-span-4 flex items-center gap-2" role="group" aria-label="Veg Non-Veg Filter">
+          <button type="button" data-diet="ALL" class="diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-maroon text-goldLight border border-maroon transition">
+            सर्व
+          </button>
+          <button type="button" data-diet="VEG" class="diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-parchment text-emerald-800 border border-emerald-700/40 hover:bg-emerald-50 transition">
+            Veg
+          </button>
+          <button type="button" data-diet="NONVEG" class="diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-parchment text-rose-800 border border-rose-700/40 hover:bg-rose-50 transition">
+            Non-Veg
+          </button>
+        </div>
+        <div class="md:col-span-2 flex justify-end">
+          <button id="clearFiltersBtn" type="button" class="w-full py-2.5 px-3 rounded-xl border border-ink/20 text-xs sm:text-sm font-medium text-ink/80 hover:bg-parchmentDark/60 transition">
+            रीसेट करा
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6"></div>
+
+      <!-- Menu Grid -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden rounded-2xl bg-white/70 border border-gold/40 p-10 text-center mt-4">
+        <p class="font-display text-lg font-bold text-maroon">कोणताही पदार्थ सापडला नाही</p>
+        <p class="text-sm text-ink/70 mt-1">सर्च कीवर्ड किंवा कॅटेगरी/Veg-Non-Veg फिल्टर बदलून पुन्हा पहा.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lodging, Lawns & Banquet Section -->
+  <section id="facilities" class="py-12 sm:py-16 bg-maroonDeep text-parchment border-y border-gold/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-goldLight text-xs uppercase tracking-widest font-semibold">Hospitality &amp; Spaces</p>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mt-1">लॉजिंग, लॉन्स आणि बँक्वेट हॉल</h2>
+        <p class="text-parchment/80 text-sm sm:text-base mt-2">
+          महामार्गावरील प्रवाशांसाठी स्वच्छ व आरामदायी मुक्काम तसेच वाढदिवस, बारसे, साखरपुडा आणि कौटुंबिक मेळाव्यांसाठी प्रशस्त जागा.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-5">
+        <div class="rounded-2xl bg-maroon/80 border border-gold/40 p-6">
+          <div class="text-goldLight font-bold text-xs uppercase tracking-wider mb-2">01 • Lodging</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">आरामदायी लॉजिंग</h3>
+          <p class="text-sm text-parchment/85 leading-relaxed">
+            सोलापूर–कोल्हापूर रोडवर प्रवास करणाऱ्या कुटुंबांसाठी व पाहुण्यांसाठी शांत, सुरक्षित आणि स्वच्छ खोल्यांची सोय.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-maroon/80 border border-gold/40 p-6">
+          <div class="text-goldLight font-bold text-xs uppercase tracking-wider mb-2">02 • Lawns</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">प्रशस्त लॉन्स</h3>
+          <p class="text-sm text-parchment/85 leading-relaxed">
+            संध्याकाळचे गेट-टुगेदर, वाढदिवस, सत्कार समारंभ आणि मोकळ्या हवेतील कौटुंबिक कार्यक्रमांसाठी हिरवळ लॉन्स.
+          </p>
+        </div>
+        <div class="rounded-2xl bg-maroon/80 border border-gold/40 p-6">
+          <div class="text-goldLight font-bold text-xs uppercase tracking-wider mb-2">03 • Banquet Hall</div>
+          <h3 class="font-display text-xl font-bold text-white mb-2">बँक्वेट हॉल</h3>
+          <p class="text-sm text-parchment/85 leading-relaxed">
+            कस्टमाइज्ड बुफे/थाळी मेन्यू आणि सुसज्ज व्यवस्थेसह बारसे, मेळावे व कॉर्पोरेट लंचसाठी सुयोग्य हॉल.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WhatsApp Booking Section -->
+  <section id="booking" class="py-12 sm:py-16">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-white/90 wada-border p-6 sm:p-10">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <p class="text-xs uppercase tracking-widest text-gold font-bold">Instant Enquiry</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-maroonDeep mt-1">WhatsApp टेबल / इव्हेंट बुकिंग</h2>
+          <p class="text-sm text-ink/75 mt-1">तपशील भरा आणि थेट हॉटेल गायकवाड वाडाच्या WhatsApp वर चौकशी पाठवा.</p>
+        </div>
+
+        <form id="bookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-maroon mb-1" for="guestName">तुमचे नाव</label>
+            <input id="guestName" type="text" required placeholder="उदा. राहुल देशमुख" class="w-full rounded-xl border border-gold/50 bg-parchment/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-maroon mb-1" for="guestPhone">मोबाईल नंबर</label>
+            <input id="guestPhone" type="tel" required placeholder="98XXXXXXXX" class="w-full rounded-xl border border-gold/50 bg-parchment/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-maroon mb-1" for="bookingType">बुकिंग प्रकार</label>
+            <select id="bookingType" class="w-full rounded-xl border border-gold/50 bg-parchment/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon">
+              <option value="फॅमिली टेबल बुकिंग">फॅमिली टेबल बुकिंग</option>
+              <option value="लॉजिंग रूम चौकशी">लॉजिंग रूम चौकशी</option>
+              <option value="लॉन्स / इव्हेंट बुकिंग">लॉन्स / इव्हेंट बुकिंग</option>
+              <option value="बँक्वेट हॉल चौकशी">बँक्वेट हॉल चौकशी</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-maroon mb-1" for="guestCount">अंदाजे व्यक्ती / तारीख</label>
+            <input id="guestCount" type="text" placeholder="उदा. ६ व्यक्ती, रविवार संध्याकाळी" class="w-full rounded-xl border border-gold/50 bg-parchment/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-maroon mb-1" for="guestNotes">खास सूचना / आवडते पदार्थ</label>
+            <textarea id="guestNotes" rows="3" placeholder="उदा. शेवगा हंडी, पनीर मसाला, थाळी..." class="w-full rounded-xl border border-gold/50 bg-parchment/50 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <span id="bookingStatus" class="text-xs text-maroon font-medium"></span>
+            <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-maroon text-goldLight font-semibold text-sm hover:bg-maroonDeep transition border border-gold/60">
+              WhatsApp वर मेसेज पाठवा
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-auto bg-maroonDeep text-parchment/85 py-8 px-4 border-t border-gold/40">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm">
+      <div>
+        <div class="font-display font-bold text-goldLight text-base">हॉटेल गायकवाड वाडा</div>
+        <p>सोलापूर–कोल्हापूर रोड, मंगळवेढा, जि. सोलापूर • प्रो. प्रशांत गायकवाड</p>
+      </div>
+      <div class="text-parchment/70">
+        Sample Website for AROVA Digital Tech • Local Menu Storage Enabled
+      </div>
+    </div>
+  </footer>
+
+  <!-- Demo Admin Menu Editor Modal -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-4">
+    <div class="bg-parchment text-ink rounded-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto wada-border p-6">
+      <div class="flex items-center justify-between border-b border-gold/40 pb-3 mb-4">
+        <div>
+          <h3 class="font-display text-xl font-bold text-maroonDeep">Demo Admin Menu Editor</h3>
+          <p class="text-xs text-ink/70">नवीन पदार्थ जोडा, बदला किंवा JSON Export/Import करा (localStorage मध्ये सेव्ह होते).</p>
+        </div>
+        <button id="closeAdminBtn" type="button" class="px-3 py-1.5 rounded-lg bg-maroon/10 text-maroon font-semibold text-sm hover:bg-maroon/20">
+          बंद करा
+        </button>
+      </div>
+
+      <form id="adminItemForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <input type="hidden" id="editItemId" />
+        <div>
+          <label class="block text-xs font-semibold mb-1">कॅटेगरी</label>
+          <select id="adminCategory" class="w-full rounded-xl border border-gold/50 bg-white px-3 py-2 text-sm"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">प्रकार (Diet)</label>
+          <select id="adminDiet" class="w-full rounded-xl border border-gold/50 bg-white px-3 py-2 text-sm">
+            <option value="VEG">Veg</option>
+            <option value="NONVEG">Non-Veg</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">मराठी नाव</label>
+          <input id="adminMr" type="text" required placeholder="उदा. गावरान शेवगा हंडी" class="w-full rounded-xl border border-gold/50 bg-white px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1">English Name</label>
+          <input id="adminEn" type="text" required placeholder="e.g. Gavran Shevga Handi" class="w-full rounded-xl border border-gold/50 bg-white px-3 py-2 text-sm" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold mb-1">किंमत / Notes (₹)</label>
+          <input id="adminPrice" type="text" required placeholder="उदा. ₹320 किंवा हाफ ₹280 / फुल ₹500" class="w-full rounded-xl border border-gold/50 bg-white px-3 py-2 text-sm" />
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap gap-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-maroon text-goldLight text-sm font-semibold hover:bg-maroonDeep">
+            सेव्ह करा
+          </button>
+          <button id="cancelEditBtn" type="button" class="px-4 py-2 rounded-xl border border-ink/20 text-sm">
+            नवीन फॉर्म
+          </button>
+          <button id="resetDefaultBtn" type="button" class="ml-auto px-4 py-2 rounded-xl border border-rose-700/40 text-rose-800 text-sm font-medium hover:bg-rose-50">
+            मूळ मेनू रिसेट
+          </button>
+        </div>
+      </form>
+
+      <!-- JSON Export / Import -->
+      <div class="border-t border-gold/40 pt-4 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-maroon">JSON Export / Import</span>
+          <div class="flex gap-2">
+            <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-lg bg-maroonDeep text-goldLight text-xs font-semibold">
+              Export JSON
+            </button>
+            <button id="importJsonBtn" type="button" class="px-3 py-1.5 rounded-lg border border-maroon text-maroon text-xs font-semibold">
+              Import JSON
+            </button>
+          </div>
+        </div>
+        <textarea id="jsonBox" rows="6" class="w-full rounded-xl border border-gold/50 bg-white p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-maroon"></textarea>
+        <p id="adminMsg" class="text-xs font-medium text-emerald-800"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'gaikwad_wada_menu_v1';
+    const WHATSAPP_NUMBER = '919890385757';
+
+    const CATEGORIES = [
+      'नाष्टा',
+      'साऊथ इंडियन',
+      'साऊथ इंडियन इडली',
+      'व्हेज सुप',
+      'नॉनव्हेज सुप',
+      'अंडा स्पेशल',
+      'तंदूर नॉनव्हेज',
+      'चिकन स्टार्टर',
+      'मराठावाडा स्पेशल व्हेज',
+      'भारतीय डाळ',
+      'स्टाटर पापड व सलाद',
+      'भारतीय पनीर / काजू',
+      'पनीर स्टार्टर',
+      'भारतीय व्हेज',
+      'रोटी',
+      'चिकन स्पेशल',
+      'मटन स्पेशल',
+      'थाळी',
+      'तंदूर स्टार्टर',
+      'मॉकटेल',
+      'डेझर्ट',
+      'बिर्याणी स्पेशल'
+    ];
+
+    const DEFAULT_MENU = [
+      // नाष्टा
+      { id: 1, category: 'नाष्टा', diet: 'VEG', mr: 'पुरी भाजी', en: 'Puri Bhaji', price: '₹90' },
+      { id: 2, category: 'नाष्टा', diet: 'VEG', mr: 'मिसळ पाव', en: 'Misal Pav', price: '₹100' },
+      { id: 3, category: 'नाष्टा', diet: 'VEG', mr: 'स्पेशल मिसळ पाव', en: 'Special Misal Pav', price: '₹150' },
+      { id: 4, category: 'नाष्टा', diet: 'VEG', mr: 'कांदा भजे', en: 'Kanda Bhajia', price: '₹70' },
+      { id: 5, category: 'नाष्टा', diet: 'VEG', mr: 'बटाटा भजे', en: 'Batata Bhajia', price: '₹70' },
+      { id: 6, category: 'नाष्टा', diet: 'VEG', mr: 'पालक भजे', en: 'Palak Bhajia', price: '₹70' },
+      { id: 7, category: 'नाष्टा', diet: 'VEG', mr: 'दही आलू वडा', en: 'Dahi Aloo Vada', price: '₹90' },
+      { id: 8, category: 'नाष्टा', diet: 'VEG', mr: 'कढी वडा', en: 'Kadhi Vada', price: '₹80' },
+      { id: 9, category: 'नाष्टा', diet: 'VEG', mr: 'एक्स्ट्रा पाव / पुरी', en: 'Extra Pav / Puri', price: '₹20' },
+      { id: 10, category: 'नाष्टा', diet: 'VEG', mr: 'वडा भाजी', en: 'Vada Bhaji', price: '₹90' },
+      { id: 11, category: 'नाष्टा', diet: 'VEG', mr: 'वडा पाव', en: 'Vada Pav', price: '₹70' },
+      { id: 12, category: 'नाष्टा', diet: 'VEG', mr: 'पालक पनीर पराठा', en: 'Palak Paneer Paratha', price: '₹70' },
+      { id: 13, category: 'नाष्टा', diet: 'VEG', mr: 'थालीपीठ', en: 'Thalipeeth', price: '₹70' },
+      { id: 14, category: 'नाष्टा', diet: 'VEG', mr: 'व्हेज सँडविच', en: 'Veg Sandwich', price: '₹60' },
+      { id: 15, category: 'नाष्टा', diet: 'VEG', mr: 'व्हेज ग्रील्ड सँडविच', en: 'Veg Grilled Sandwich', price: '₹70' },
+      { id: 16, category: 'नाष्टा', diet: 'VEG', mr: 'कांदा पोहा', en: 'Kanda Poha', price: '₹70' },
+      { id: 17, category: 'नाष्टा', diet: 'VEG', mr: 'उपमा', en: 'Upma', price: '₹70' },
+      { id: 18, category: 'नाष्टा', diet: 'VEG', mr: 'पायनॅपल शिरा', en: 'Pineapple Sheera', price: '₹80' },
+      { id: 19, category: 'नाष्टा', diet: 'VEG', mr: 'साबुदाणा खिचडी', en: 'Sabudana Khichadi', price: '₹90' },
+      { id: 20, category: 'नाष्टा', diet: 'VEG', mr: 'साबुदाणा वडा', en: 'Sabudana Vada', price: '₹100' },
+
+      // साऊथ इंडियन
+      { id: 21, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'क्लासिक डोसा', en: 'Classic Dosa', price: '₹70' },
+      { id: 22, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'मसाला डोसा', en: 'Masala Dosa', price: '₹90' },
+      { id: 23, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'पेपर डोसा', en: 'Paper Dosa', price: '₹90' },
+      { id: 24, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'पेपर मसाला डोसा', en: 'Paper Masala Dosa', price: '₹100' },
+      { id: 25, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'चीज मसाला डोसा', en: 'Cheese Masala Dosa', price: '₹120' },
+      { id: 26, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'लोणी स्पंज डोसा', en: 'Loni Sponge Dosa', price: '₹120' },
+      { id: 27, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'कट डोसा', en: 'Cut Dosa', price: '₹100' },
+      { id: 28, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'घी पुडी डोसा', en: 'Ghee Pudi Dosa', price: '₹140' },
+      { id: 29, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'म्हैसूर मसाला डोसा', en: 'Mysore Masala Dosa', price: '₹140' },
+      { id: 30, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'पेरी पेरी मसाला डोसा', en: 'Peri Peri Masala Dosa', price: '₹130' },
+      { id: 31, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'ओनियन टोमॅटो डोसा', en: 'Onion Tomato Dosa', price: '₹100' },
+      { id: 32, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'गायकवाड वाडा स्पे. डोसा', en: 'Gaikwad Wada Special Dosa', price: '₹200' },
+      { id: 33, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'पनीर शेजवान डोसा', en: 'Paneer Schezwan Dosa', price: '₹150' },
+      { id: 34, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'बटर मसाला डोसा', en: 'Butter Masala Dosa', price: '₹130' },
+      { id: 35, category: 'साऊथ इंडियन', diet: 'VEG', mr: 'चीफ स्पे. डोसा', en: 'Chef Special Dosa', price: '₹170' },
+
+      // साऊथ इंडियन इडली
+      { id: 36, category: 'साऊथ इंडियन इडली', diet: 'VEG', mr: 'इडली सांबर', en: 'Idli Sambar', price: '₹70' },
+      { id: 37, category: 'साऊथ इंडियन इडली', diet: 'VEG', mr: 'इडली वडा सांबर', en: 'Idli Vada Sambar', price: '₹80' },
+
+      // व्हेज सुप
+      { id: 38, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज हॉट अँड सॉर', en: 'Veg Hot & Sour Soup', price: '₹100' },
+      { id: 39, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज मनचाव सुप', en: 'Veg Manchow Soup', price: '₹100' },
+      { id: 40, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज क्लिअर सुप', en: 'Veg Clear Soup', price: '₹100' },
+      { id: 41, category: 'व्हेज सुप', diet: 'VEG', mr: 'पालक सुप (शोरबा)', en: 'Palak Soup (Shorba)', price: '₹100' },
+      { id: 42, category: 'व्हेज सुप', diet: 'VEG', mr: 'गार्लिक सुप', en: 'Garlic Soup', price: '₹100' },
+      { id: 43, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज जिंजर सुप', en: 'Veg Ginger Soup', price: '₹100' },
+      { id: 44, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज हॉन्टेन सुप', en: 'Veg Wonton Soup', price: '₹90' },
+      { id: 45, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज स्वीट कॉर्न सुप', en: 'Veg Sweet Corn Soup', price: '₹100' },
+      { id: 46, category: 'व्हेज सुप', diet: 'VEG', mr: 'व्हेज टोमॅटो सुप', en: 'Veg Tomato Soup', price: '₹100' },
+
+      // नॉनव्हेज सुप
+      { id: 47, category: 'नॉनव्हेज सुप', diet: 'NONVEG', mr: 'चिकन सुप', en: 'Chicken Soup', price: '₹130' },
+      { id: 48, category: 'नॉनव्हेज सुप', diet: 'NONVEG', mr: 'चिकन हॉट अँड सॉर सुप', en: 'Chicken Hot & Sour Soup', price: '₹140' },
+      { id: 49, category: 'नॉनव्हेज सुप', diet: 'NONVEG', mr: 'चिकन मनचाव सुप', en: 'Chicken Manchow Soup', price: '₹140' },
+      { id: 50, category: 'नॉनव्हेज सुप', diet: 'NONVEG', mr: 'चिकन गार्लिक सुप', en: 'Chicken Garlic Soup', price: '₹130' },
+      { id: 51, category: 'नॉनव्हेज सुप', diet: 'NONVEG', mr: 'मटण शोरमा', en: 'Mutton Shorba', price: '₹150' },
+
+      // अंडा स्पेशल
+      { id: 52, category: 'अंडा स्पेशल', diet: 'NONVEG', mr: 'बॉईल अंडा', en: 'Boil Egg', price: '₹40' },
+      { id: 53, category: 'अंडा स्पेशल', diet: 'NONVEG', mr: 'अंडा ऑमलेट', en: 'Egg Omelette', price: '₹60' },
+      { id: 54, category: 'अंडा स्पेशल', diet: 'NONVEG', mr: 'अंडा भुर्जी', en: 'Egg Bhurji', price: '₹80' },
+
+      // तंदूर नॉनव्हेज
+      { id: 55, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'तंदूरी चिकन', en: 'Tandoori Chicken', price: 'हाफ ₹280 / फुल ₹500' },
+      { id: 56, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मुर्ग अफगाणी', en: 'Murg Afghani', price: 'हाफ ₹300 / फुल ₹550' },
+      { id: 57, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मुर्ग जांगोली', en: 'Murg Jangli', price: 'हाफ ₹280 / फुल ₹500' },
+      { id: 58, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मुर्ग बंजारा', en: 'Murg Banjara', price: 'हाफ ₹280 / फुल ₹500' },
+      { id: 59, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन अंगारा कबाब', en: 'Chicken Angara Kebab', price: '₹300' },
+      { id: 60, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन बंजारा कबाब', en: 'Chicken Banjara Kebab', price: '₹300' },
+      { id: 61, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन हिल कबाब', en: 'Chicken Hill Kebab', price: '₹300' },
+      { id: 62, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन सिल्क कबाब', en: 'Chicken Silk Kebab', price: '₹350' },
+      { id: 63, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मुर्ग भट्टी टिक्का', en: 'Murg Bhatti Tikka', price: '₹350' },
+      { id: 64, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'स्टफ टांगडी कबाब', en: 'Stuff Tangdi Kebab', price: '₹450' },
+      { id: 65, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'कलमी कबाब', en: 'Kalmi Kebab', price: '₹300' },
+      { id: 66, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन रोझाली', en: 'Chicken Rozali', price: '₹450' },
+      { id: 67, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन दिलखुश कबाब', en: 'Chicken Dilkhush Kebab', price: '₹450' },
+      { id: 68, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'ग्लॅफी शेक कबाब', en: 'Gilafi Seekh Kebab', price: '₹350' },
+      { id: 69, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'चिकन शीक कबाब', en: 'Chicken Seekh Kebab', price: '₹300' },
+      { id: 70, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मटण शीक कबाब', en: 'Mutton Seekh Kebab', price: '₹540' },
+      { id: 71, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'मटण बोटी कबाब', en: 'Mutton Boti Kebab', price: '₹540' },
+      { id: 72, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'तंदूरी पमप्लेट', en: 'Tandoori Pomfret', price: '₹550' },
+      { id: 73, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'फिश टिक्का', en: 'Fish Tikka', price: '₹550' },
+      { id: 74, category: 'तंदूर नॉनव्हेज', diet: 'NONVEG', mr: 'फिश अमृतसरी टिक्का', en: 'Fish Amritsari Tikka', price: '₹550' },
+
+      // चिकन स्टार्टर
+      { id: 75, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन ड्रॅगन', en: 'Chicken Dragon', price: '₹270' },
+      { id: 76, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'पेपर चिकन', en: 'Pepper Chicken', price: '₹260' },
+      { id: 77, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन क्रिस्पी', en: 'Chicken Crispy', price: '₹270' },
+      { id: 78, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन हॉट पॅन', en: 'Chicken Hot Pan', price: '₹280' },
+      { id: 79, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन जंगली', en: 'Chicken Jungli', price: '₹260' },
+      { id: 80, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन लॉलीपॉप', en: 'Chicken Lollipop', price: '₹280' },
+      { id: 81, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन चिल्ली', en: 'Chicken Chilli', price: '₹220' },
+      { id: 82, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन ६५', en: 'Chicken 65', price: '₹240' },
+      { id: 83, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन मंचुरियन', en: 'Chicken Manchurian', price: '₹210' },
+      { id: 84, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन गार्लिक', en: 'Chicken Garlic', price: '₹230' },
+      { id: 85, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन क्रंची', en: 'Chicken Crunchy', price: '₹230' },
+      { id: 86, category: 'चिकन स्टार्टर', diet: 'NONVEG', mr: 'चिकन चिज बॉल', en: 'Chicken Cheese Ball', price: '₹280' },
+
+      // मराठावाडा स्पेशल व्हेज
+      { id: 87, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'शेवगा मालवणी', en: 'Shewga Malwani', price: 'हाफ ₹300 / फुल ₹450' },
+      { id: 88, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'बाजार आमटी', en: 'Bajar Amti', price: 'हाफ ₹150 / फुल ₹250' },
+      { id: 89, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'दूध शेव भाजी', en: 'Dudh Shev Bhaji', price: '₹220' },
+      { id: 90, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'शेंग भाजी', en: 'Sheng Bhaji', price: '₹220' },
+      { id: 91, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'तवा बेसन', en: 'Tawa Besan', price: '₹220' },
+      { id: 92, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'तवा बेसन तडका', en: 'Tawa Besan Tadka', price: '₹220' },
+      { id: 93, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'मटकी फ्राय / करी / मसाला', en: 'Matki Fry / Curry / Masala', price: '₹220' },
+      { id: 94, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'बैंगन भरता', en: 'Baingan Bharta', price: '₹220' },
+      { id: 95, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'बैंगन करी / मसाला', en: 'Baingan Curry / Masala', price: '₹220' },
+      { id: 96, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'भिंडी मसाला', en: 'Bhindi Masala', price: '₹200' },
+      { id: 97, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'मेथी मसाला', en: 'Methi Masala', price: '₹200' },
+      { id: 98, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'अख्खा मसूर', en: 'Akkha Masoor', price: '₹200' },
+      { id: 99, category: 'मराठावाडा स्पेशल व्हेज', diet: 'VEG', mr: 'लसूनी मेथी', en: 'Lehsuni Methi', price: '₹220' },
+
+      // भारतीय डाळ
+      { id: 100, category: 'भारतीय डाळ', diet: 'VEG', mr: 'डाळ फ्राय', en: 'Dal Fry', price: '₹150' },
+      { id: 101, category: 'भारतीय डाळ', diet: 'VEG', mr: 'डाळ तडका', en: 'Dal Tadka', price: '₹170' },
+      { id: 102, category: 'भारतीय डाळ', diet: 'VEG', mr: 'डाळ मखनी', en: 'Dal Makhani', price: '₹280' },
+      { id: 103, category: 'भारतीय डाळ', diet: 'VEG', mr: 'गायकवाड वाडा स्पे. डाळ', en: 'Gaikwad Wada Special Dal', price: '₹200' },
+
+      // स्टाटर पापड व सलाद
+      { id: 104, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'स्पेशल पापड', en: 'Special Papad', price: '₹60' },
+      { id: 105, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'पापड भुर्जी', en: 'Papad Bhurji', price: '₹100' },
+      { id: 106, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'मसाला पापड', en: 'Masala Papad', price: '₹50' },
+      { id: 107, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'रोस्ट पापड', en: 'Roast Papad', price: '₹25' },
+      { id: 108, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'पापड फ्राय', en: 'Papad Fry', price: '₹25' },
+      { id: 109, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'ग्रीन सलाद', en: 'Green Salad', price: '₹70' },
+      { id: 110, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'कचुंबर सलाद', en: 'Kachumber Salad', price: '₹60' },
+      { id: 111, category: 'स्टाटर पापड व सलाद', diet: 'VEG', mr: 'चीज कचुंबर सलाद', en: 'Cheese Kachumber Salad', price: '₹80' },
+
+      // भारतीय पनीर / काजू
+      { id: 112, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर बटर मसाला', en: 'Paneer Butter Masala', price: '₹260' },
+      { id: 113, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर पसंदा', en: 'Paneer Pasanda', price: '₹280' },
+      { id: 114, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर लबाबदार', en: 'Paneer Lababdar', price: '₹290' },
+      { id: 115, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'काजू पनीर', en: 'Kaju Paneer', price: '₹280' },
+      { id: 116, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पालक पनीर', en: 'Palak Paneer', price: '₹260' },
+      { id: 117, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर दो प्याजा', en: 'Paneer Do Pyaza', price: '₹270' },
+      { id: 118, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'कढई पनीर', en: 'Kadhai Paneer', price: '₹250' },
+      { id: 119, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर भुर्जी', en: 'Paneer Bhurji', price: '₹280' },
+      { id: 120, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर हंडी', en: 'Paneer Handi', price: '₹290' },
+      { id: 121, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर काजू मालवणी', en: 'Paneer Kaju Malwani', price: '₹300' },
+      { id: 122, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'काजू पनीर मसाला', en: 'Kaju Paneer Masala', price: '₹290' },
+      { id: 123, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर तुफानी', en: 'Paneer Tufani', price: '₹300' },
+      { id: 124, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर अफगाणी', en: 'Paneer Afghani', price: '₹300' },
+      { id: 125, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'काजू करी स्वीट', en: 'Kaju Curry Sweet', price: '₹290' },
+      { id: 126, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'काजू मसाला', en: 'Kaju Masala', price: '₹290' },
+      { id: 127, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर कलेजी', en: 'Paneer Kaleji', price: '₹280' },
+      { id: 128, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'पनीर अंगारा', en: 'Paneer Angara', price: '₹310' },
+      { id: 129, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'मशरूम मसाला', en: 'Mushroom Masala', price: '₹280' },
+      { id: 130, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'मशरूम दो प्याजा', en: 'Mushroom Do Pyaza', price: '₹280' },
+      { id: 131, category: 'भारतीय पनीर / काजू', diet: 'VEG', mr: 'दम मशरूम', en: 'Dum Ka Mushroom', price: '₹290' },
+
+      // पनीर स्टार्टर
+      { id: 132, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर रोमँटिक', en: 'Paneer Romantic', price: '₹250' },
+      { id: 133, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर लॉलीपॉप', en: 'Paneer Lollipop', price: '₹270' },
+      { id: 134, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर मंचुरियन', en: 'Paneer Manchurian', price: '₹200' },
+      { id: 135, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर क्रिस्पी', en: 'Paneer Crispy', price: '₹240' },
+      { id: 136, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर हॉट पॅन', en: 'Paneer Hot Pan', price: '₹270' },
+      { id: 137, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर बुलेट', en: 'Paneer Bullet', price: '₹270' },
+      { id: 138, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर जंगली', en: 'Paneer Jungli', price: '₹250' },
+      { id: 139, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर चिल्ली', en: 'Paneer Chilli', price: '₹230' },
+      { id: 140, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर ६५', en: 'Paneer 65', price: '₹230' },
+      { id: 141, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर घोसला', en: 'Paneer Ghosla', price: '₹270' },
+      { id: 142, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर मखमली', en: 'Paneer Makhmali', price: '₹330' },
+      { id: 143, category: 'पनीर स्टार्टर', diet: 'VEG', mr: 'पनीर कलेजी', en: 'Paneer Kaleji', price: '₹270' },
+
+      // भारतीय व्हेज
+      { id: 144, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'मिक्स व्हेज करी', en: 'Mix Veg Curry', price: '₹220' },
+      { id: 145, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज कोल्हापुरी', en: 'Veg Kolhapuri', price: '₹240' },
+      { id: 146, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज पटियाला', en: 'Veg Patiala', price: '₹240' },
+      { id: 147, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज जयपुरी', en: 'Veg Jaipuri', price: '₹240' },
+      { id: 148, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'पालक पनीर', en: 'Palak Paneer', price: '₹200' },
+      { id: 149, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'आलू गोबी', en: 'Aloo Gobhi', price: '₹220' },
+      { id: 150, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'लसूणी पालक तडका', en: 'Lehsuni Palak Tadka', price: '₹230' },
+      { id: 151, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज तवा', en: 'Veg Tawa', price: '₹240' },
+      { id: 152, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'चना मसाला', en: 'Chana Masala', price: '₹270' },
+      { id: 153, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज बेगम बहार', en: 'Veg Begum Bahar', price: '₹260' },
+      { id: 154, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'व्हेज खिमा कस्तुरी', en: 'Veg Kheema Kasturi', price: '₹260' },
+      { id: 155, category: 'भारतीय व्हेज', diet: 'VEG', mr: 'राजस्थानी कोफ्ता', en: 'Rajasthani Kofta', price: '₹270' },
+
+      // रोटी
+      { id: 156, category: 'रोटी', diet: 'VEG', mr: 'तंदूर रोटी', en: 'Tandoor Roti', price: '₹25' },
+      { id: 157, category: 'रोटी', diet: 'VEG', mr: 'ज्वारी रोटी', en: 'Jwari Roti', price: '₹25' },
+      { id: 158, category: 'रोटी', diet: 'VEG', mr: 'चपाती / फुलका', en: 'Chapati / Fulka', price: '₹25' },
+      { id: 159, category: 'रोटी', diet: 'VEG', mr: 'बटर नान', en: 'Butter Naan', price: '₹60' },
+      { id: 160, category: 'रोटी', diet: 'VEG', mr: 'गार्लिक बटर नान', en: 'Garlic Butter Naan', price: '₹70' },
+      { id: 161, category: 'रोटी', diet: 'VEG', mr: 'लच्छा पराठा', en: 'Lachha Paratha', price: '₹60' },
+      { id: 162, category: 'रोटी', diet: 'VEG', mr: 'कुलचा पराठा', en: 'Kulcha Paratha', price: '₹60' },
+      { id: 163, category: 'रोटी', diet: 'VEG', mr: 'स्टफ कुलचा', en: 'Stuff Kulcha', price: '₹80' },
+      { id: 164, category: 'रोटी', diet: 'VEG', mr: 'काश्मिरी नान', en: 'Kashmiri Naan', price: '₹90' },
+
+      // चिकन स्पेशल
+      { id: 165, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मालवणी', en: 'Chicken Malwani', price: 'हाफ ₹380 / फुल ₹700' },
+      { id: 166, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन करी', en: 'Chicken Curry', price: '₹280' },
+      { id: 167, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मसाला', en: 'Chicken Masala', price: '₹300' },
+      { id: 168, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'बटर चिकन', en: 'Butter Chicken', price: '₹350' },
+      { id: 169, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन दो प्याजा', en: 'Chicken Do Pyaza', price: '₹350' },
+      { id: 170, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन चटपटा', en: 'Chicken Chatpata', price: '₹350' },
+      { id: 171, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मराठा', en: 'Chicken Maratha', price: '₹360' },
+      { id: 172, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन पंजाबी', en: 'Chicken Punjabi', price: '₹350' },
+      { id: 173, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मुगलाई', en: 'Chicken Mughlai', price: '₹340' },
+      { id: 174, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मुर्ग मुसल्लम', en: 'Chicken Murg Musallam', price: '₹350' },
+      { id: 175, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन कढई', en: 'Chicken Kadhai', price: '₹350' },
+      { id: 176, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन खिमा', en: 'Chicken Kheema', price: '₹350' },
+      { id: 177, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन मलाई कोफ्ता', en: 'Chicken Malai Kofta', price: '₹320' },
+      { id: 178, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन काश्मिरी', en: 'Chicken Kashmiri', price: '₹320' },
+      { id: 179, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन फ्राय', en: 'Chicken Fry', price: '₹280' },
+      { id: 180, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन रोगन जोश', en: 'Chicken Rogan Josh', price: '₹300' },
+      { id: 181, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन साग वाला', en: 'Chicken Saag Wala', price: '₹300' },
+      { id: 182, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'मेथी चिकन', en: 'Methi Chicken', price: '₹300' },
+      { id: 183, category: 'चिकन स्पेशल', diet: 'NONVEG', mr: 'चिकन अंगारा', en: 'Chicken Angara', price: '₹320' },
+
+      // मटन स्पेशल
+      { id: 184, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण हंडी', en: 'Mutton Handi', price: 'हाफ ₹500 / फुल ₹900' },
+      { id: 185, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण मसाला', en: 'Mutton Masala', price: '₹350' },
+      { id: 186, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण करी', en: 'Mutton Curry', price: '₹340' },
+      { id: 187, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण रोगन जोश', en: 'Mutton Rogan Josh', price: '₹350' },
+      { id: 188, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण साग वाला', en: 'Mutton Saag Wala', price: '₹340' },
+      { id: 189, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण फ्राय', en: 'Mutton Fry', price: '₹340' },
+      { id: 190, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण दो प्याजा', en: 'Mutton Do Pyaza', price: '₹350' },
+      { id: 191, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'दम का मटण', en: 'Dum Ka Mutton', price: '₹350' },
+      { id: 192, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण पटियाला', en: 'Mutton Patiala', price: '₹350' },
+      { id: 193, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण कोल्हापुरी', en: 'Mutton Kolhapuri', price: '₹350' },
+      { id: 194, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'पंजाबी मटण', en: 'Punjabi Mutton', price: '₹350' },
+      { id: 195, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण मुगलाई', en: 'Mutton Mughlai', price: '₹350' },
+      { id: 196, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'खिमा मटण', en: 'Kheema Mutton', price: '₹350' },
+      { id: 197, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'आचारी मटण', en: 'Achari Mutton', price: '₹350' },
+      { id: 198, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. मटण', en: 'Gaikwad Wada Special Mutton', price: '₹500' },
+      { id: 199, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'कढई मटण', en: 'Kadhai Mutton', price: '₹350' },
+      { id: 200, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मेथी मटण', en: 'Methi Mutton', price: '₹350' },
+      { id: 201, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'बटर मटण', en: 'Butter Mutton', price: '₹350' },
+      { id: 202, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'काश्मिरी मटण', en: 'Kashmiri Mutton', price: '₹350' },
+      { id: 203, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण कॉन्टॅटो', en: 'Mutton Conteto', price: '₹350' },
+      { id: 204, category: 'मटन स्पेशल', diet: 'NONVEG', mr: 'मटण लपेटा', en: 'Mutton Lapeta', price: '₹350' },
+
+      // थाळी
+      { id: 205, category: 'थाळी', diet: 'NONVEG', mr: 'चिकन थाळी', en: 'Chicken Thali', price: '₹250' },
+      { id: 206, category: 'थाळी', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. चिकन थाळी', en: 'Gaikwad Wada Special Chicken Thali', price: '₹300' },
+      { id: 207, category: 'थाळी', diet: 'NONVEG', mr: 'मटण थाळी', en: 'Mutton Thali', price: '₹350' },
+      { id: 208, category: 'थाळी', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. मटण थाळी', en: 'Gaikwad Wada Special Mutton Thali', price: '₹450' },
+      { id: 209, category: 'थाळी', diet: 'NONVEG', mr: 'मच्छी थाळी', en: 'Fish Thali', price: '₹250' },
+      { id: 210, category: 'थाळी', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. मच्छी थाळी', en: 'Gaikwad Wada Special Fish Thali', price: '₹300' },
+      { id: 211, category: 'थाळी', diet: 'NONVEG', mr: 'गावरान चिकन थाळी', en: 'Gavran Chicken Thali', price: '₹350' },
+      { id: 212, category: 'थाळी', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. गावरान चिकन थाळी', en: 'Gaikwad Wada Special Gavran Chicken Thali', price: '₹450' },
+      { id: 213, category: 'थाळी', diet: 'NONVEG', mr: 'फुल साईझ गावरान चिकन थाळी', en: 'Full Size Gavran Chicken Thali', price: '₹1100' },
+      { id: 214, category: 'थाळी', diet: 'NONVEG', mr: 'चित्तर थाळी', en: 'Chittar Thali', price: '₹300' },
+      { id: 215, category: 'थाळी', diet: 'NONVEG', mr: 'गायकवाड वाडा स्पे. चित्तर थाळी', en: 'Gaikwad Wada Special Chittar Thali', price: '₹400' },
+
+      // तंदूर स्टार्टर
+      { id: 216, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'पंजाबी पनीर टिक्का', en: 'Punjabi Paneer Tikka', price: '₹280' },
+      { id: 217, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'पनीर मलाई टिक्का', en: 'Paneer Malai Tikka', price: '₹280' },
+      { id: 218, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'कॉर्न शीक कबाब', en: 'Corn Seekh Kebab', price: '₹240' },
+      { id: 219, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'व्हेज शीक कबाब', en: 'Veg Seekh Kebab', price: '₹240' },
+      { id: 220, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'हराभरा कबाब', en: 'Hara Bhara Kebab', price: '₹250' },
+      { id: 221, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'तंदूर ब्रोकोली', en: 'Tandoor Broccoli', price: '₹280' },
+      { id: 222, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'स्टफ मशरूम टिक्का', en: 'Stuff Mushroom Tikka', price: '₹300' },
+      { id: 223, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'तंदूर आलू', en: 'Tandoor Potato', price: '₹220' },
+      { id: 224, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'व्हेज प्लॅटर', en: 'Veg Platter', price: '₹350' },
+      { id: 225, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'राजस्थानी चटपटा', en: 'Rajasthani Chatpata', price: '₹250' },
+      { id: 226, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'पनीर लझीझ टिक्का', en: 'Paneer Lazeez Tikka', price: '₹280' },
+      { id: 227, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'पनीर स्टफ', en: 'Paneer Stuff', price: '₹300' },
+      { id: 228, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'चीज स्पेशल व्हेज', en: 'Chef Special Veg', price: '₹350' },
+      { id: 229, category: 'तंदूर स्टार्टर', diet: 'VEG', mr: 'पनीर मलाई शीक', en: 'Paneer Malai Seekh', price: '₹300' },
+
+      // मॉकटेल
+      { id: 230, category: 'मॉकटेल', diet: 'VEG', mr: 'ब्लू लगून', en: 'Blue Lagoon', price: '₹120' },
+      { id: 231, category: 'मॉकटेल', diet: 'VEG', mr: 'मोझिटो', en: 'Mojito', price: '₹120' },
+      { id: 232, category: 'मॉकटेल', diet: 'VEG', mr: 'कॉकटेल (Mocktail)', en: 'Mocktail Special', price: '₹280' },
+
+      // डेझर्ट
+      { id: 233, category: 'डेझर्ट', diet: 'VEG', mr: 'हॉट चॉकलेट विथ आईस्क्रीम', en: 'Hot Chocolate with Ice Cream', price: '₹60' },
+      { id: 234, category: 'डेझर्ट', diet: 'VEG', mr: 'बटर स्कॉच', en: 'Butterscotch', price: '₹40' },
+      { id: 235, category: 'डेझर्ट', diet: 'VEG', mr: 'व्हेनिला', en: 'Vanilla', price: '₹40' },
+      { id: 236, category: 'डेझर्ट', diet: 'VEG', mr: 'गुलाब जामुन', en: 'Gulab Jamun', price: '₹50' },
+      { id: 237, category: 'डेझर्ट', diet: 'VEG', mr: 'रसगुल्ला', en: 'Rasgulla', price: '₹50' },
+      { id: 238, category: 'डेझर्ट', diet: 'VEG', mr: 'श्रीखंड', en: 'Shrikhand', price: '₹50' },
+
+      // बिर्याणी स्पेशल
+      { id: 239, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'चिकन दम बिर्याणी', en: 'Chicken Dum Biryani', price: '₹280' },
+      { id: 240, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'चिकन दम बिर्याणी (दोन व्यक्तींसाठी)', en: 'Chicken Dum Biryani (Double Person)', price: '₹500' },
+      { id: 241, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'चिकन दम बिर्याणी (५०० ग्रॅम)', en: 'Chicken Dum Biryani (500 gm)', price: '₹700' },
+      { id: 242, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'चिकन दम बिर्याणी (१ किलो)', en: 'Chicken Dum Biryani (1 kg)', price: '₹1200' },
+      { id: 243, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'चिकन ६५ दम बिर्याणी', en: 'Chicken 65 Dum Biryani', price: '₹300' },
+      { id: 244, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'मटण दम बिर्याणी', en: 'Mutton Dum Biryani', price: '₹380' },
+      { id: 245, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'मटण दम बिर्याणी (डबल)', en: 'Mutton Dum Biryani (Double)', price: '₹700' },
+      { id: 246, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'मटण दम बिर्याणी (५०० ग्रॅम)', en: 'Mutton Dum Biryani (500 gm)', price: '₹1050' },
+      { id: 247, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'मटण दम बिर्याणी (१ किलो)', en: 'Mutton Dum Biryani (1 kg)', price: '₹1900' },
+      { id: 248, category: 'बिर्याणी स्पेशल', diet: 'NONVEG', mr: 'प्रॉन्स बिर्याणी', en: 'Prawns Biryani', price: '₹350' }
+    ];
+
+    function loadMenu() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [...DEFAULT_MENU];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_MENU];
+      } catch (err) {
+        console.error('Failed to load menu from localStorage:', err);
+        return [...DEFAULT_MENU];
+      }
+    }
+
+    function saveMenu(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (err) {
+        console.error('Failed to save menu:', err);
+      }
+    }
+
+    let menuItems = loadMenu();
+    let activeCategory = 'ALL';
+    let activeDiet = 'ALL';
+    let searchQuery = '';
+
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const menuGridEl = document.getElementById('menuGrid');
+    const emptyStateEl = document.getElementById('emptyState');
+    const visibleCountEl = document.getElementById('visibleCount');
+    const totalCountEl = document.getElementById('totalCount');
+    const heroItemCountEl = document.getElementById('heroItemCount');
+    const searchInputEl = document.getElementById('searchInput');
+
+    function renderCategoryTabs() {
+      const allTab = `<button type="button" data-cat="ALL" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+        activeCategory === 'ALL'
+          ? 'bg-maroon text-goldLight border-maroon shadow-sm'
+          : 'bg-white/80 text-ink border-gold/40 hover:bg-parchmentDark'
+      }">सर्व (${menuItems.length})</button>`;
+
+      const catTabs = CATEGORIES.map((cat) => {
+        const count = menuItems.filter((item) => item.category === cat).length;
+        const active = activeCategory === cat;
+        return `<button type="button" data-cat="${escapeAttr(cat)}" class="cat-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition ${
+          active
+            ? 'bg-maroon text-goldLight border-maroon shadow-sm'
+            : 'bg-white/80 text-ink border-gold/40 hover:bg-parchmentDark'
+        }">${escapeHtml(cat)} <span class="opacity-70">(${count})</span></button>`;
+      }).join('');
+
+      categoryTabsEl.innerHTML = allTab + catTabs;
+      categoryTabsEl.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.getAttribute('data-cat');
+          renderCategoryTabs();
+          renderMenu();
+        });
+      });
+    }
+
+    function renderMenu() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = menuItems.filter((item) => {
+        const matchesCat = activeCategory === 'ALL' || item.category === activeCategory;
+        const matchesDiet = activeDiet === 'ALL' || item.diet === activeDiet;
+        const matchesSearch =
+          !q ||
+          item.mr.toLowerCase().includes(q) ||
+          item.en.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.price.toLowerCase().includes(q);
+        return matchesCat && matchesDiet && matchesSearch;
+      });
+
+      totalCountEl.textContent = String(menuItems.length);
+      visibleCountEl.textContent = String(filtered.length);
+      heroItemCountEl.textContent = String(menuItems.length);
+
+      if (filtered.length === 0) {
+        menuGridEl.innerHTML = '';
+        emptyStateEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyStateEl.classList.add('hidden');
+      menuGridEl.innerHTML = filtered.map((item) => {
+        const isVeg = item.diet === 'VEG';
+        const badge = isVeg
+          ? '<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-emerald-50 border border-emerald-700/30 px-2 py-0.5 rounded-md"><span class="w-2 h-2 rounded-full bg-emerald-600"></span>VEG</span>'
+          : '<span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-800 bg-rose-50 border border-rose-700/30 px-2 py-0.5 rounded-md"><span class="w-2 h-2 rounded-full bg-rose-600"></span>NON-VEG</span>';
+
+        const waText = encodeURIComponent(`नमस्कार हॉटेल गायकवाड वाडा, मला "${item.mr}" (${item.price}) बद्दल चौकशी करायची आहे.`);
+        return `
+          <article class="rounded-2xl bg-white/90 border border-gold/40 p-4 flex flex-col justify-between gap-3 hover:border-maroon/50 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-medium text-maroon/75 bg-parchment px-2.5 py-0.5 rounded-full border border-gold/30">${escapeHtml(item.category)}</span>
+                ${badge}
+              </div>
+              <h3 class="font-bold text-maroonDeep text-base leading-snug">${escapeHtml(item.mr)}</h3>
+              <p class="text-xs text-ink/65 mt-0.5">${escapeHtml(item.en)}</p>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-gold/25">
+              <span class="font-bold text-maroon text-sm">${escapeHtml(item.price)}</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="editMenuItem(${item.id})" class="text-xs text-ink/70 hover:text-maroon underline">Edit</button>
+                <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${waText}" target="_blank" rel="noopener" class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-maroon/10 text-maroon hover:bg-maroon hover:text-goldLight transition">
+                  Enquire
+                </a>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/"/g, '&quot;');
+    }
+
+    // Diet filter buttons
+    document.querySelectorAll('.diet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeDiet = btn.getAttribute('data-diet');
+        document.querySelectorAll('.diet-btn').forEach((b) => {
+          const d = b.getAttribute('data-diet');
+          if (d === activeDiet) {
+            b.className = 'diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-maroon text-goldLight border border-maroon transition';
+          } else if (d === 'VEG') {
+            b.className = 'diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-parchment text-emerald-800 border border-emerald-700/40 hover:bg-emerald-50 transition';
+          } else if (d === 'NONVEG') {
+            b.className = 'diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-parchment text-rose-800 border border-rose-700/40 hover:bg-rose-50 transition';
+          } else {
+            b.className = 'diet-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold bg-parchment text-ink border border-gold/40 hover:bg-parchmentDark transition';
+          }
+        });
+        renderMenu();
+      });
+    });
+
+    searchInputEl.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById('clearFiltersBtn').addEventListener('click', () => {
+      activeCategory = 'ALL';
+      activeDiet = 'ALL';
+      searchQuery = '';
+      searchInputEl.value = '';
+      document.querySelector('.diet-btn[data-diet="ALL"]').click();
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Booking form -> WhatsApp
+    document.getElementById('bookingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const type = document.getElementById('bookingType').value;
+      const count = document.getElementById('guestCount').value.trim();
+      const notes = document.getElementById('guestNotes').value.trim();
+
+      const msg = [
+        'नमस्कार हॉटेल गायकवाड वाडा (मंगळवेढा),',
+        `बुकिंग प्रकार: ${type}`,
+        `नाव: ${name}`,
+        `मोबाईल: ${phone}`,
+        count ? `तपशील/तारीख: ${count}` : '',
+        notes ? `सूचना: ${notes}` : ''
+      ].filter(Boolean).join('\n');
+
+      document.getElementById('bookingStatus').textContent = 'WhatsApp चॅट उघडत आहे...';
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+
+    // Demo Admin Modal Logic
+    const adminModal = document.getElementById('adminModal');
+    const adminCategorySelect = document.getElementById('adminCategory');
+    const jsonBox = document.getElementById('jsonBox');
+    const adminMsg = document.getElementById('adminMsg');
+
+    adminCategorySelect.innerHTML = CATEGORIES.map((c) => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join('');
+
+    function openAdminModal(itemToEdit = null) {
+      adminMsg.textContent = '';
+      if (itemToEdit) {
+        document.getElementById('editItemId').value = String(itemToEdit.id);
+        adminCategorySelect.value = itemToEdit.category;
+        document.getElementById('adminDiet').value = itemToEdit.diet;
+        document.getElementById('adminMr').value = itemToEdit.mr;
+        document.getElementById('adminEn').value = itemToEdit.en;
+        document.getElementById('adminPrice').value = itemToEdit.price;
+      } else {
+        document.getElementById('adminItemForm').reset();
+        document.getElementById('editItemId').value = '';
+      }
+      jsonBox.value = JSON.stringify(menuItems, null, 2);
+      adminModal.classList.remove('hidden');
+      adminModal.classList.add('flex');
+    }
+
+    window.editMenuItem = function (id) {
+      const found = menuItems.find((i) => i.id === id);
+      if (found) openAdminModal(found);
+    };
+
+    document.getElementById('openAdminBtn').addEventListener('click', () => openAdminModal(null));
+    document.getElementById('closeAdminBtn').addEventListener('click', () => {
+      adminModal.classList.add('hidden');
+      adminModal.classList.remove('flex');
+    });
+    document.getElementById('cancelEditBtn').addEventListener('click', () => {
+      document.getElementById('adminItemForm').reset();
+      document.getElementById('editItemId').value = '';
+    });
+
+    document.getElementById('adminItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editItemId').value;
+      const payload = {
+        category: adminCategorySelect.value,
+        diet: document.getElementById('adminDiet').value,
+        mr: document.getElementById('adminMr').value.trim(),
+        en: document.getElementById('adminEn').value.trim(),
+        price: document.getElementById('adminPrice').value.trim()
+      };
+
+      if (editId) {
+        const idx = menuItems.findIndex((i) => String(i.id) === editId);
+        if (idx !== -1) {
+          menuItems[idx] = { ...menuItems[idx], ...payload };
+          adminMsg.textContent = 'पदार्थ अपडेट झाला.';
+        }
+      } else {
+        const nextId = menuItems.reduce((max, i) => Math.max(max, Number(i.id) || 0), 0) + 1;
+        menuItems.push({ id: nextId, ...payload });
+        adminMsg.textContent = 'नवीन पदार्थ जोडला गेला.';
+      }
+
+      saveMenu(menuItems);
+      jsonBox.value = JSON.stringify(menuItems, null, 2);
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+      menuItems = [...DEFAULT_MENU];
+      saveMenu(menuItems);
+      jsonBox.value = JSON.stringify(menuItems, null, 2);
+      adminMsg.textContent = 'मूळ २४८ पदार्थांचा मेनू रिसेट केला.';
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      jsonBox.value = JSON.stringify(menuItems, null, 2);
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = jsonBox.value;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        adminMsg.textContent = 'JSON कॉपी झाले (खालील बॉक्समध्येही उपलब्ध).';
+      } catch (_) {
+        adminMsg.textContent = 'JSON खालील बॉक्समध्ये तयार आहे.';
+      }
+    });
+
+    document.getElementById('importJsonBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(jsonBox.value);
+        if (!Array.isArray(parsed)) throw new Error('Invalid JSON array');
+        menuItems = parsed;
+        saveMenu(menuItems);
+        adminMsg.textContent = `JSON इम्पोर्ट यशस्वी (${menuItems.length} पदार्थ).`;
+        renderCategoryTabs();
+        renderMenu();
+      } catch (err) {
+        adminMsg.textContent = 'चुकीचा JSON फॉरमॅट — कृपया तपासा.';
+      }
+    });
+
+    // Header WhatsApp quick link
+    document.getElementById('headerWhatsappBtn').addEventListener('click', (e) => {
+      const href = e.currentTarget.getAttribute('href');
+      if (href === '#booking') return;
+    });
+
+    // Initial render
+    renderCategoryTabs();
+    renderMenu();
+  </script>
+</body>
+</html>
